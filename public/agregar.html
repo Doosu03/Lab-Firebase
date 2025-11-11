@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- Visualization environment -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <!-- Control environment web application -->
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="cache-control" content="no-cache">
+  <meta value="no-cache, no-store, must-revalidate" name="no-chache">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+        crossorigin="anonymous">
+
+  <!-- Font awesome decoration -->
+  <script src="https://kit.fontawesome.com/2c7bfef965.js" crossorigin="anonymous"></script>
+
+  <!-- Custom decoration -->
+  <title>Agregar Signo</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- References Firebase libraries -->
+  <script defer src="/__/firebase/12.5.0/firebase-app-compat.js"></script>
+  <script defer src="/__/firebase/12.5.0/firebase-auth-compat.js"></script>
+  <script defer src="/__/firebase/12.5.0/firebase-database-compat.js"></script>
+  <script defer src="/__/firebase/12.5.0/firebase-firestore-compat.js"></script>
+  <script defer src="/__/firebase/12.5.0/firebase-storage-compat.js"></script>
+
+  <!-- initilized firebase object -->
+  <script defer src="/__/firebase/init.js"></script>
+  <!-- calling user authentication functions -->
+  <script defer src="js/users/islogin.js"></script>
+  <!-- timeout de 3 minutos -->
+  <script defer src="js/users/timeout.js"></script>
+</head>
+<body class="container" onload="validar()">
+<header class="header row">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+              aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdownMenuLink_01" role="button" data-bs-toggle="dropdown"
+               aria-expanded="false">
+              Horóscopo
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink_01">
+              <li><a class="dropdown-item" href="lista.html">Listar Signos</a></li>
+              <li><a class="dropdown-item active" href="agregar.html">Agregar Signo</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink_02" role="button" data-bs-toggle="dropdown"
+               aria-expanded="false">
+              Usuarios
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink_02">
+              <li><a class="dropdown-item" href="registrar.html">Registrar nuevo usuario</a></li>
+              <li><a class="dropdown-item" href="#">Otra que se ocurra</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" onclick="salir()">Cerrar sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="row" style="margin-top: 5rem;">
+  <div class="col-12 col-lg-6">
+    <h4 class="formatHead mb-3">Almacenar Imágenes con datos</h4>
+
+    <div>
+      <label for="txtPosic" class="form-label">Posición:</label>
+      <input type="number" min="1" max="12" class="form-control" id="txtPosic" placeholder="Ej: 1"><br>
+
+      <label for="txtSigno" class="form-label">Signo:</label>
+      <input type="text" class="form-control" id="txtSigno" placeholder="Ej: Acuario"><br>
+
+      <label for="txtRango" class="form-label">Fecha:</label>
+      <input type="text" class="form-control" id="txtRango" placeholder="Ej: Ene/20 - Feb/18"><br>
+
+      <label for="txtElemento" class="form-label">Elemento:</label>
+      <select class="form-select" id="txtElemento" required>
+        <option value="">Seleccione un elemento</option>
+        <option value="Fuego">Fuego</option>
+        <option value="Tierra">Tierra</option>
+        <option value="Aire">Aire</option>
+        <option value="Agua">Agua</option>
+      </select><br>
+
+      <label for="txtAstro" class="form-label">Astro celeste:</label>
+      <input type="text" class="form-control" id="txtAstro" placeholder="Ej: Urano"><br>
+
+      <label for="txtPiedra" class="form-label">Piedra preciosa:</label>
+      <input type="text" class="form-control" id="txtPiedra" placeholder="Ej: Amatista"><br>
+
+      <label for="txtArchi" class="form-label">Símbolo (imagen):</label>
+      <input type="file" class="form-control" id="txtArchi" accept="image/*">
+      <br>
+      <button class="btn btn-primary" id="btnLoad" name="btnLoad">
+        <i class="fa fa-cloud-upload-alt me-2"></i>Insertar
+      </button>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-4 mt-lg-0">
+    <h5 class="mb-3">Referencia de signos zodiacales</h5>
+    <div class="table-responsive">
+      <table class="table table-sm table-striped align-middle">
+        <thead>
+        <tr>
+          <th>Pos</th>
+          <th>Signo</th>
+          <th>Elemento</th>
+          <th>Astro</th>
+          <th>Piedra</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td>1</td><td>Acuario</td><td>Aire</td><td>Urano</td><td>Amatista</td></tr>
+        <tr><td>2</td><td>Piscis</td><td>Agua</td><td>Neptuno</td><td>Aguamarina</td></tr>
+        <tr><td>3</td><td>Aries</td><td>Fuego</td><td>Marte</td><td>Diamante</td></tr>
+        <tr><td>4</td><td>Tauro</td><td>Tierra</td><td>Venus</td><td>Esmeralda</td></tr>
+        <tr><td>5</td><td>Géminis</td><td>Aire</td><td>Mercurio</td><td>Ágata</td></tr>
+        <tr><td>6</td><td>Cáncer</td><td>Agua</td><td>Luna</td><td>Perla</td></tr>
+        <tr><td>7</td><td>Leo</td><td>Fuego</td><td>Sol</td><td>Rubí</td></tr>
+        <tr><td>8</td><td>Virgo</td><td>Tierra</td><td>Mercurio</td><td>Zafiro</td></tr>
+        <tr><td>9</td><td>Libra</td><td>Aire</td><td>Venus</td><td>Ópalo</td></tr>
+        <tr><td>10</td><td>Escorpio</td><td>Agua</td><td>Plutón</td><td>Topacio</td></tr>
+        <tr><td>11</td><td>Sagitario</td><td>Fuego</td><td>Júpiter</td><td>Turquesa</td></tr>
+        <tr><td>12</td><td>Capricornio</td><td>Tierra</td><td>Saturno</td><td>Granate</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="row"></footer>
+
+<!-- Bootstrap Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+<!-- load js code to storage data  -->
+<script defer src="js/zodiac/addsigno.js"></script>
+</body>
+</html>

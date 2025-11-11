@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="cache-control" content="no-cache">
+  <meta value="no-cache, no-store, must-revalidate" name="no-chache">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="https://kit.fontawesome.com/2c7bfef965.js" crossorigin="anonymous"></script>
+
+  <title>Editar Signo</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script defer src="/__/firebase/12.5.0/firebase-app-compat.js"></script>
+  <script defer src="/__/firebase/12.5.0/firebase-auth-compat.js"></script>
+  <script defer src="/__/firebase/12.5.0/firebase-database-compat.js"></script>
+  <script defer src="/__/firebase/12.5.0/firebase-firestore-compat.js"></script>
+  <script defer src="/__/firebase/12.5.0/firebase-storage-compat.js"></script>
+  <script defer src="/__/firebase/init.js"></script>
+  <!-- calling user authentication functions -->
+  <script defer src="js/users/islogin.js"></script>
+  <!-- timeout de 3 minutos -->
+  <script defer src="js/users/timeout.js"></script>
+</head>
+<body class="container" onload="validar()">
+<header class="header row">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+              aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdownMenuLink_01" role="button" data-bs-toggle="dropdown">
+              Horóscopo
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink_01">
+              <li><a class="dropdown-item" href="lista.html">Listar Signos</a></li>
+              <li><a class="dropdown-item" href="agregar.html">Agregar Signo</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink_02" role="button" data-bs-toggle="dropdown">
+              Usuarios
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink_02">
+              <li><a class="dropdown-item" href="registrar.html">Registrar nuevo usuario</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" onclick="salir()">Cerrar sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="row" style="margin-top: 5rem;">
+  <div class="col-12 col-lg-8 mx-auto">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4>Editar Signo Zodiacal</h4>
+      <a href="lista.html" class="btn btn-secondary">
+        <i class="fa fa-arrow-left me-2"></i>Volver
+      </a>
+    </div>
+
+    <div id="loading" class="text-center">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+
+    <div id="formEditar" style="display: none;">
+      <div class="row">
+        <div class="col-md-6">
+          <label for="txtPosic" class="form-label">Posición:</label>
+          <input type="number" min="1" max="12" class="form-control" id="txtPosic" readonly>
+        </div>
+        <div class="col-md-6">
+          <label for="txtSigno" class="form-label">Signo:</label>
+          <input type="text" class="form-control" id="txtSigno">
+        </div>
+      </div>
+      <br>
+      
+      <label for="txtRango" class="form-label">Fecha:</label>
+      <input type="text" class="form-control" id="txtRango">
+      <br>
+
+      <label for="txtElemento" class="form-label">Elemento:</label>
+      <select class="form-select" id="txtElemento">
+        <option value="Fuego">Fuego</option>
+        <option value="Tierra">Tierra</option>
+        <option value="Aire">Aire</option>
+        <option value="Agua">Agua</option>
+      </select>
+      <br>
+
+      <label for="txtAstro" class="form-label">Astro celeste:</label>
+      <input type="text" class="form-control" id="txtAstro">
+      <br>
+
+      <label for="txtPiedra" class="form-label">Piedra preciosa:</label>
+      <input type="text" class="form-control" id="txtPiedra">
+      <br>
+
+      <div class="mb-3">
+        <label class="form-label">Imagen actual:</label>
+        <div id="imagenActual" class="text-center p-3 border rounded">
+          <img id="imgPreview" src="" alt="Imagen actual" style="max-width: 200px;">
+        </div>
+      </div>
+
+      <label for="txtArchi" class="form-label">Cambiar imagen (opcional):</label>
+      <input type="file" class="form-control" id="txtArchi" accept="image/*">
+      <small class="text-muted">Deja vacío si no deseas cambiar la imagen</small>
+      <br><br>
+
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button class="btn btn-success" id="btnActualizar">
+          <i class="fa fa-save me-2"></i>Guardar Cambios
+        </button>
+        <a href="lista.html" class="btn btn-secondary">Cancelar</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="row"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+<script defer src="js/zodiac/editsigno.js"></script>
+</body>
+</html>

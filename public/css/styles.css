@@ -1,0 +1,126 @@
+/* CSS Document */
+:root{
+	--primary: #110C0CFF;
+	--light: #FFFFFF;
+	--grey1: #EEEEEE;
+	--grey2: #F0F1F1;
+	--orange: #D6731D;
+	--lblue1: #559EE0;
+	--lblue2: #B4C5E5;
+}
+
+*{
+	margin: 0;
+	padding: 0;
+	user-select: none;
+	box-sizing: border-box;
+}
+
+.header .navbar {
+	background-color: rgba(255,255,255,0.5) !important;
+}
+
+body{
+	padding-top: 70px;
+}
+
+.formatDiv{
+	width: 250px;
+	margin-left: auto;
+	margin-right: auto;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.imgBlock{
+	height: 150px;
+	width: 150px;
+	margin-right: auto;
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.imgBlock img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+.divAnuncio{
+	background-color: var(--light);
+	border: thin solid var(--lblue1);
+	border-radius: 8px;
+	box-shadow: 2px 2px 5px var(--lblue2);
+	float: left;
+	margin: 8px;
+	padding: 10px;
+	text-align: center;
+	width: 160px;
+	transition: transform 0.2s;
+}
+
+.divAnuncio:hover {
+	transform: translateY(-5px);
+	box-shadow: 3px 3px 10px var(--lblue2);
+}
+
+.divAnuncio div {
+	font-size: 14px;
+	color: var(--primary);
+	line-height: 1.4;
+}
+
+/* Estilos adicionales para las tarjetas mejoradas */
+.divAnuncio {
+    background-color: var(--light);
+    border: thin solid var(--lblue1);
+    border-radius: 8px;
+    box-shadow: 2px 2px 5px var(--lblue2);
+    float: left;
+    margin: 8px;
+    padding: 10px;
+    text-align: center;
+    width: 200px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.divAnuncio:hover {
+    transform: translateY(-5px);
+    box-shadow: 3px 3px 15px var(--lblue2);
+}
+
+.signo-nombre {
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--primary);
+    margin: 5px 0;
+}
+
+.signo-rango {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.signo-detalles {
+    font-size: 11px;
+    color: #888;
+    line-height: 1.6;
+    border-top: 1px solid #eee;
+    padding-top: 8px;
+    margin-top: 8px;
+}
+
+.signo-detalle-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 3px 0;
+}
+
+.signo-detalle-label {
+    font-weight: 600;
+    color: var(--lblue1);
+}
